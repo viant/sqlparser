@@ -46,22 +46,24 @@ func binaryPrecedence(op string) int {
 		return 3
 	case "=", "!=", "<>", ">=", "<=", ">", "<", "IN", "NOT IN", "IS NOT", "IS", "LIKE", "NOT LIKE", "REGEXP", "NOT REGEXP", "RLIKE", "NOT RLIKE", "BETWEEN":
 		return 4
-	case "|":
+	case "ESCAPE":
 		return 5
-	case "^":
+	case "|":
 		return 6
-	case "&":
+	case "^":
 		return 7
-	case "<<", ">>":
+	case "&":
 		return 8
-	case "+", "-":
+	case "<<", ">>":
 		return 9
-	case "*", "/", "%":
+	case "+", "-":
 		return 10
-	case "||":
+	case "*", "/", "%":
 		return 11
-	case "AGAINST":
+	case "||":
 		return 12
+	case "AGAINST":
+		return 13
 	default:
 		return 0
 	}
@@ -73,7 +75,7 @@ func leftAssociativeValueOperator(left, right string) bool {
 		return false
 	}
 	switch leftPrecedence {
-	case 3, 5, 6, 7, 8, 9, 10, 11:
+	case 3, 6, 7, 8, 9, 10, 11, 12:
 		return true
 	default:
 		return false
